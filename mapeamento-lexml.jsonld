@@ -1,0 +1,71 @@
+{
+  "@context": {
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "void": "http://rdfs.org/ns/void#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "skos:exactMatch": { "@type": "@id" },
+    "skos:broadMatch": { "@type": "@id" },
+    "skos:relatedMatch": { "@type": "@id" },
+    "rdfs:seeAlso": { "@type": "@id" },
+    "dcterms:conformsTo": { "@type": "@id" },
+    "dcterms:creator": { "@type": "@id" },
+    "void:subjectsTarget": { "@type": "@id" },
+    "void:linkPredicate": { "@type": "@id" },
+    "dcterms:created": { "@type": "xsd:date" }
+  },
+  "@graph": [
+    {
+      "@id": "https://byten.com.br/ontology/mapeamento-lexml",
+      "@type": "void:Linkset",
+      "dcterms:title": "Correspondência entre termos normativos da BYTEN Forensic Ontology e os nomes uniformes LEX das normas brasileiras",
+      "dcterms:description": "Cada termo que designa uma norma ou um dispositivo de norma recebe o nome uniforme LEX (URN) atribuído pelo LexML Brasil. skos:exactMatch liga um termo à norma que ele designa por inteiro; skos:broadMatch liga um dispositivo ao diploma que o contém; skos:relatedMatch liga um dispositivo à norma que o inseriu. rdfs:seeAlso aponta o resolvedor oficial do LexML.",
+      "dcterms:creator": "https://byten.com.br/#organization",
+      "dcterms:created": "2026-12-13",
+      "dcterms:conformsTo": [
+        "https://www.rfc-editor.org/rfc/rfc9676",
+        "http://www.w3.org/2004/02/skos/core"
+      ],
+      "void:subjectsTarget": "https://byten.com.br/ontology/risk-taxonomy",
+      "void:linkPredicate": [
+        "skos:exactMatch",
+        "skos:broadMatch",
+        "skos:relatedMatch"
+      ]
+    },
+    {
+      "@id": "https://byten.com.br/ontology/lgpd",
+      "skos:exactMatch": "urn:lex:br:federal:lei:2018-08-14;13709",
+      "rdfs:seeAlso": "https://www.lexml.gov.br/urn/urn:lex:br:federal:lei:2018-08-14;13709"
+    },
+    {
+      "@id": "https://byten.com.br/ontology/artigo-158-a-do-cpp",
+      "skos:broadMatch": "urn:lex:br:federal:decreto.lei:1941-10-03;3689",
+      "skos:relatedMatch": "urn:lex:br:federal:lei:2019-12-24;13964",
+      "rdfs:seeAlso": [
+        "https://www.lexml.gov.br/urn/urn:lex:br:federal:decreto.lei:1941-10-03;3689",
+        "https://www.lexml.gov.br/urn/urn:lex:br:federal:lei:2019-12-24;13964"
+      ]
+    },
+    {
+      "@id": "https://byten.com.br/ontology/art-158-b-do-cpp",
+      "skos:broadMatch": "urn:lex:br:federal:decreto.lei:1941-10-03;3689",
+      "skos:relatedMatch": "urn:lex:br:federal:lei:2019-12-24;13964",
+      "rdfs:seeAlso": [
+        "https://www.lexml.gov.br/urn/urn:lex:br:federal:decreto.lei:1941-10-03;3689",
+        "https://www.lexml.gov.br/urn/urn:lex:br:federal:lei:2019-12-24;13964"
+      ]
+    },
+    {
+      "@id": "https://byten.com.br/ontology/art-157-do-cpp",
+      "skos:broadMatch": "urn:lex:br:federal:decreto.lei:1941-10-03;3689",
+      "rdfs:seeAlso": "https://www.lexml.gov.br/urn/urn:lex:br:federal:decreto.lei:1941-10-03;3689"
+    },
+    {
+      "@id": "https://byten.com.br/ontology/art-159-5o-do-cpp",
+      "skos:broadMatch": "urn:lex:br:federal:decreto.lei:1941-10-03;3689",
+      "rdfs:seeAlso": "https://www.lexml.gov.br/urn/urn:lex:br:federal:decreto.lei:1941-10-03;3689"
+    }
+  ]
+}

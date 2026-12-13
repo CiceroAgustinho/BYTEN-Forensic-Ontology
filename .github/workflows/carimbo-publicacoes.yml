@@ -1,0 +1,71 @@
+# Registro público de existência dos arquivos publicados em byten.com.br.
+#
+# Disparo: manual (Actions > carimbo-publicacoes > Run workflow) e no dia 1
+# de cada mês. Para cada endereço de .github/carimbo/publicacoes.txt:
+#   1. baixa o arquivo e grava SHA256SUMS.txt;
+#   2. obtém carimbos de tempo RFC 3161 da Sigstore e da DigiCert sobre
+#      SHA256SUMS.txt, conferidos com openssl antes de aceitos;
+#   3. emite atestação de proveniência Sigstore para cada arquivo (registro
+#      público Rekor), verificável com:
+#        gh attestation verify ARQUIVO -R CiceroAgustinho/BYTEN-Forensic-Ontology
+#   4. pede captura na Wayback Machine, se os segredos ARCHIVE_ACCESS e ARCHIVE_SECRET
+#      existirem (chaves em https://archive.org/account/s3.php);
+#   5. grava a pasta carimbos/AAAA-MM-DDTHHMMSSZ/ neste repositório.
+
+name: carimbo-publicacoes
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 6 1 * *"
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: carimbo-publicacoes
+  cancel-in-progress: false
+
+jobs:
+  carimbar:
+    name: Carimbar publicações
+    runs-on: ubuntu-latest
+    env:
+      ARCHIVE_ACCESS: ${{ secrets.ARCHIVE_ACCESS }}
+      ARCHIVE_SECRET: ${{ secrets.ARCHIVE_SECRET }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Baixar publicações e obter carimbos RFC 3161
+        run: |
+          PASTA="carimbos/$(date -u +%Y-%m-%dT%H%M%SZ)"
+          echo "PASTA=$PASTA" >> "$GITHUB_ENV"
+          bash .github/carimbo/carimbar.sh .github/carimbo/publicacoes.txt "$PASTA"
+
+      - name: Atestação de proveniência (Sigstore e Rekor)
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: ${{ env.PASTA }}/arquivos/*
+
+      - name: Captura na Wayback Machine (opcional)
+        if: env.ARCHIVE_ACCESS != ''
+        run: |
+          grep -v '^\s*#' .github/carimbo/publicacoes.txt | sed 's/#.*//' | tr -d '[:blank:]' | grep -v '^$' \
+          | while read -r url; do
+              resposta="$(curl -sS -X POST -H "Accept: application/json" \
+                -H "Authorization: LOW ${ARCHIVE_ACCESS}:${ARCHIVE_SECRET}" \
+                --data-urlencode "url=${url}" https://web.archive.org/save || true)"
+              printf '%s  %s\n' "$url" "$resposta" >> "$PASTA/WAYBACK.txt"
+              sleep 10
+            done
+
+      - name: Registrar a pasta no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$PASTA"
+          git commit -m "Registro de existência das publicações (${PASTA#carimbos/})"
+          git push

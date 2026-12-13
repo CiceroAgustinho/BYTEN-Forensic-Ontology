@@ -1,0 +1,13 @@
+# Enderecos publicados pela BYTEN que recebem registro de existencia (HTTP 200 confirmados).
+https://byten.com.br/llms.txt
+https://byten.com.br/llms.json
+https://byten.com.br/.well-known/did.json
+https://byten.com.br/.well-known/ard.json
+https://byten.com.br/.well-known/apc-manifest.json
+https://byten.com.br/ontology/tp001.rules.json
+https://byten.com.br/ontology/risk-taxonomy.jsonld
+https://byten.com.br/ontology/shapes.ttl
+https://byten.com.br/ontology/SHA256SUMS.txt
+https://byten.com.br/ontology/mapeamento-lexml.jsonld
+https://byten.com.br/datasets/case/byten-pc001-mesmidade.case.json
+https://byten.com.br/datasets/adversarial_eval_suite.json
