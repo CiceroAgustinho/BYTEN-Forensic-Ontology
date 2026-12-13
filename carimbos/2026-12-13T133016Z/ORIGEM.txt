@@ -1,0 +1,12 @@
+byten.com.br_llms.txt  https://byten.com.br/llms.txt
+byten.com.br_llms.json  https://byten.com.br/llms.json
+byten.com.br_.well-known_did.json  https://byten.com.br/.well-known/did.json
+byten.com.br_.well-known_ard.json  https://byten.com.br/.well-known/ard.json
+byten.com.br_.well-known_apc-manifest.json  https://byten.com.br/.well-known/apc-manifest.json
+byten.com.br_ontology_tp001.rules.json  https://byten.com.br/ontology/tp001.rules.json
+byten.com.br_ontology_risk-taxonomy.jsonld  https://byten.com.br/ontology/risk-taxonomy.jsonld
+byten.com.br_ontology_shapes.ttl  https://byten.com.br/ontology/shapes.ttl
+byten.com.br_ontology_SHA256SUMS.txt  https://byten.com.br/ontology/SHA256SUMS.txt
+byten.com.br_ontology_mapeamento-lexml.jsonld  https://byten.com.br/ontology/mapeamento-lexml.jsonld
+byten.com.br_datasets_case_byten-pc001-mesmidade.case.json  https://byten.com.br/datasets/case/byten-pc001-mesmidade.case.json
+byten.com.br_datasets_adversarial_eval_suite.json  https://byten.com.br/datasets/adversarial_eval_suite.json

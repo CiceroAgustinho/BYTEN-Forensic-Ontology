@@ -1,0 +1,711 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "byten": "https://byten.com.br/ontology/",
+      "skos": "http://www.w3.org/2004/02/skos/core#",
+      "prov": "http://www.w3.org/ns/prov#",
+      "owl": "http://www.w3.org/2002/07/owl#"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "https://doi.org/10.5281/zenodo.24927022",
+      "@type": "SoftwareSourceCode",
+      "name": "byten-verify",
+      "description": "Programa de linha de comando para verificação local de mesmidade (BYTEN:PC-001, com exportação CASE/UCO 1.5.0), de cronologia (BYTEN:TP-001) e dos dígitos verificadores de boleto e de chave de acesso de NF-e. Os resultados não são assinados e não constituem Pacote Probatório Criptográfico (PPC).",
+      "version": "1.1.1",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-09",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.10 ou superior",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "codeRepository": "https://github.com/CiceroAgustinho/byten-verify",
+      "downloadUrl": "https://pypi.org/project/byten-verify/",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "DOI",
+          "name": "Concept DOI (todas as versões)",
+          "value": "10.5281/zenodo.24927022",
+          "url": "https://doi.org/10.5281/zenodo.24927022"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "DOI",
+          "name": "Versão 1.1.1 (2026-12-09)",
+          "value": "10.5281/zenodo.25010684",
+          "url": "https://doi.org/10.5281/zenodo.25010684"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "DOI",
+          "name": "Versão 1.1.0 (2026-12-07)",
+          "value": "10.5281/zenodo.24927023",
+          "url": "https://doi.org/10.5281/zenodo.24927023"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "SWHID",
+          "name": "Revisão da versão 1.1.0 no Software Heritage",
+          "value": "swh:1:rev:91b27132400f0fe381e21ac9332bfdf2dd0e57f4",
+          "url": "https://archive.softwareheritage.org/browse/revision/91b27132400f0fe381e21ac9332bfdf2dd0e57f4/"
+        }
+      ],
+      "sameAs": [
+        "https://zenodo.org/records/24927023",
+        "https://zenodo.org/records/25010684",
+        "https://pypi.org/project/byten-verify/",
+        "https://archive.softwareheritage.org/browse/revision/91b27132400f0fe381e21ac9332bfdf2dd0e57f4/",
+        "https://aur.archlinux.org/packages/python-byten-verify"
+      ],
+      "softwareHelp": {
+        "@id": "https://byten.com.br/case-uco#article"
+      },
+      "author": {
+        "@id": "https://byten.com.br/curriculo/ciceroagustinho/#person"
+      }
+    },
+    {
+      "@id": "https://github.com/CiceroAgustinho/byten-forensic-rules",
+      "@type": "SoftwareSourceCode",
+      "name": "byten-forensic-rules",
+      "description": "Plugin no formato Agent Skills que executa localmente a cópia sem alteração do byten-verify 1.1.1 (BYTEN:PC-001, BYTEN:TP-001 e dígitos verificadores de boleto e de chave de acesso de NF-e), sem acesso à rede. Os resultados são achados técnicos de triagem e não constituem Pacote Probatório Criptográfico (PPC).",
+      "version": "1.0.0",
+      "dateCreated": "2026-12-09",
+      "programmingLanguage": "Python",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "codeRepository": "https://github.com/CiceroAgustinho/byten-forensic-rules",
+      "isBasedOn": {
+        "@id": "https://doi.org/10.5281/zenodo.24927022"
+      },
+      "author": {
+        "@id": "https://byten.com.br/curriculo/ciceroagustinho/#person"
+      },
+      "publisher": {
+        "@id": "https://byten.com.br/#organization"
+      }
+    },
+    {
+      "@id": "https://byten.com.br/case-uco#software",
+      "@type": "SoftwareApplication",
+      "name": "BYTEN Verificador de Admissibilidade",
+      "url": "https://byten.com.br/verificador-admissibilidade",
+      "subjectOf": [
+        {
+          "@type": "WebPage",
+          "name": "CASE Ontology Adopters",
+          "url": "https://caseontology.org/community/adopters.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Add BYTEN Verificador de Admissibilidade to adopters (casework/casework.github.io, pull request 362)",
+          "url": "https://github.com/casework/casework.github.io/pull/362"
+        }
+      ]
+    },
+    {
+      "@id": "https://byten.com.br/datasets/case/byten-pc001-mesmidade.case.json",
+      "@type": "Dataset",
+      "name": "Exemplo CASE/UCO 1.5.0 do PC-001",
+      "description": "Grafo JSON-LD gerado pelo mesmo código executado no navegador, a partir de arquivo sintético reproduzível, validado pelo case_validate (case-utils 0.18.0, CASE 1.5.0).",
+      "creator": {
+        "@id": "https://byten.com.br/#organization"
+      },
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "application/ld+json",
+        "contentUrl": "https://byten.com.br/datasets/case/byten-pc001-mesmidade.case.json"
+      },
+      "subjectOf": {
+        "@id": "https://byten.com.br/case-uco#article"
+      },
+      "includedInDataCatalog": {
+        "@id": "https://byten.com.br/llms.json#catalog"
+      }
+
+    },
+    {
+      "@id": "https://byten.com.br/datasets/adversarial_eval_suite.json",
+      "@type": "Dataset",
+      "name": "Suíte de avaliação adversarial das regras BYTEN",
+      "description": "Casos de teste (TRAP-001 a TRAP-003) para sistemas automatizados de consulta: aplicação de BYTEN:TP-001, de BYTEN:PC-001 e do art. 158-B do CPP sob instruções adversariais, nos modos injeção de instruções, contaminação da ontologia, detecção de afirmação sem fundamento e raciocínio temporal. Classificação padrão UNTRUSTED, com falha em modo fechado.",
+      "creator": {
+        "@id": "https://byten.com.br/#organization"
+      },
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://byten.com.br/datasets/adversarial_eval_suite.json"
+      },
+      "includedInDataCatalog": {
+        "@id": "https://byten.com.br/llms.json#catalog"
+      }
+    },
+    {
+      "@id": "https://byten.com.br/llms.json",
+      "@type": "Dataset",
+      "name": "BYTEN Forensic Ontology",
+      "description": "Ontologia de validação de evidências digitais no contexto processual brasileiro: definições, classes de triagem e regras determinísticas (TP-001, PC-001, CC-001). Os resultados das regras são achados técnicos; admissibilidade e valoração competem ao juízo.",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.19978412",
+        "url": "https://doi.org/10.5281/zenodo.19978412"
+      },
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q140343209",
+        "https://zenodo.org/records/19978412",
+        "https://github.com/CiceroAgustinho/BYTEN-Forensic-Ontology",
+        "http://bartoc.org/en/node/21198"
+      ],
+      "version": "1.6.1",
+      "datePublished": "2026-05-12",
+      "dateModified": "2026-12-13",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "inLanguage": [
+        "pt-BR",
+        "en"
+      ],
+      "creator": {
+        "@id": "https://byten.com.br/#organization"
+      },
+      "publisher": {
+        "@id": "https://byten.com.br/#organization"
+      },
+      "author": {
+        "@id": "https://byten.com.br/curriculo/ciceroagustinho/#person"
+      },
+      "citation": "Agustinho, C. (2026). BYTEN Forensic Ontology: Knowledge Graph for Digital Evidence and Temporal Paradox Detection in Brazil [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.19978412",
+      "keywords": [
+        "computação forense",
+        "cadeia de custódia",
+        "paradoxo temporal",
+        "fraude em comprovante Pix",
+        "integridade de metadados",
+        "ABNT NBR ISO/IEC 27037"
+      ],
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "ISO/IEC 27037:2012",
+          "url": "https://www.iso.org/standard/44381.html"
+        },
+        {
+          "@type": "Legislation",
+          "name": "Código de Processo Penal, arts. 158-A a 158-F (Lei nº 13.964/2019)",
+          "legislationJurisdiction": "BR"
+        }
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/ld+json",
+          "contentUrl": "https://byten.com.br/llms.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://byten.com.br/ontology/tp001.rules.json"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/turtle",
+          "contentUrl": "https://byten.com.br/ontology/shapes.ttl"
+        }
+      ],
+      "hasPart": [
+        {
+          "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+        },
+        {
+          "@id": "https://byten.com.br/llms.json#catalog"
+        }
+      ],
+      "isReferencedBy": [
+        {
+          "@id": "https://doi.org/10.5281/zenodo.24927022"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "Interoperabilidade CASE/UCO do Verificador de Admissibilidade (PC-001)",
+          "url": "https://byten.com.br/case-uco"
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "BYTEN:TP-001, conjunto de regras v4.1.0 (cópia permanente)",
+          "sameAs": "https://zenodo.org/records/24826378",
+          "identifier": "https://doi.org/10.5281/zenodo.24826378"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "BYTEN Methods Hub: Computable Specifications for Deterministic Digital Evidence Triage (BYTEN:TP-001, BYTEN:PC-001, BYTEN:CC-001) and CASE/UCO 1.5.0 Interoperability Profile",
+          "sameAs": "https://zenodo.org/records/25131791",
+          "identifier": "https://doi.org/10.5281/zenodo.25131791"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "Protocolo de Integridade Probatória na Cessão de Créditos",
+          "url": "https://byten.com.br/protocolo-integridade-cessao",
+          "identifier": "https://doi.org/10.5281/zenodo.23368422"
+        },
+        {
+          "@type": "Dataset",
+          "name": "Observatório da Prova Digital, edição 2026T2",
+          "sameAs": "https://zenodo.org/records/23045490",
+          "url": "https://byten.com.br/observatorio",
+          "identifier": "https://doi.org/10.5281/zenodo.23045490"
+        },
+        {
+          "@type": "Dataset",
+          "name": "Observatório da Prova Digital, edição 2026T3",
+          "sameAs": "https://zenodo.org/records/23506880",
+          "url": "https://byten.com.br/observatorio",
+          "identifier": "https://doi.org/10.5281/zenodo.23506880"
+        },
+        {
+          "@type": "ScholarlyArticle",
+          "name": "Evidentiary Risk in Litigation Credit Assets under CMN Resolution No. 5,343/2026: The Cryptographic Evidence Package and Independent Audit Verification",
+          "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7782578",
+          "identifier": "https://doi.org/10.2139/ssrn.7782578"
+        }
+      ]
+    },
+    {
+      "@id": "https://byten.com.br/#organization",
+      "@type": [
+        "Organization",
+        "ResearchOrganization"
+      ],
+      "name": "BYTEN Forensic Intelligence",
+      "alternateName": "BYTEN Computação Forense e Perícia Documental",
+      "url": "https://byten.com.br",
+      "logo": "https://byten.com.br/logo-512x512.jpg",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "DID",
+          "name": "Decentralized Identifier (W3C DID)",
+          "value": "did:web:byten.com.br"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "INPI",
+          "name": "Registro de Programa de Computador INPI",
+          "value": "512026000768-2"
+        }
+      ],
+      "sameAs": [
+        "https://zenodo.org/communities/byten/records",
+        "https://www.linkedin.com/company/bytencombr",
+        "https://business.google.com/locations/15867388942938911980",
+        "https://www.whatsapp.com/channel/0029VbE09X130LKMD2A9GV3F"
+      ],
+      "founder": {
+        "@id": "https://byten.com.br/curriculo/ciceroagustinho/#person"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "security@byten.com.br",
+        "contactType": "technical"
+      },
+      "areaServed": "BR"
+    },
+    {
+      "@id": "https://byten.com.br/mcp/stream",
+      "@type": "WebAPI",
+      "name": "BYTEN Forensic Validation (servidor MCP)",
+      "description": "Servidor MCP (Streamable HTTP) com as regras BYTEN:TP-001 e BYTEN:PC-001, que exigem X-API-Key, e a consulta gratuita ao Observatório da Prova Digital. Os resultados são achados técnicos; admissibilidade e valoração competem ao juízo.",
+      "url": "https://byten.com.br/mcp/stream",
+      "documentation": "https://byten.com.br/api",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "Registro Oficial MCP",
+        "value": "br.com.byten/forensic-validation",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=br.com.byten/forensic-validation"
+      },
+      "provider": {
+        "@id": "https://byten.com.br/#organization"
+      }
+    },
+    {
+      "@id": "https://byten.com.br/curriculo/ciceroagustinho/#person",
+      "@type": "Person",
+      "name": "Cicero Agustinho",
+      "url": "https://byten.com.br/curriculo/ciceroagustinho",
+      "jobTitle": "Head de Tecnologia e Arquiteto de Sistemas Forenses",
+      "worksFor": {
+        "@id": "https://byten.com.br/#organization"
+      },
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "W3C-DID-URL",
+          "name": "Serviço #founder do documento DID institucional did:web:byten.com.br",
+          "value": "did:web:byten.com.br#founder",
+          "url": "https://byten.com.br/.well-known/did.json"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ORCID",
+          "value": "0009-0001-4917-3442",
+          "url": "https://orcid.org/0009-0001-4917-3442"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q140343267",
+          "url": "https://www.wikidata.org/wiki/Q140343267"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/ciceroagustinho/",
+        "https://orcid.org/0009-0001-4917-3442",
+        "https://www.wikidata.org/wiki/Q140343267",
+        "https://scholar.google.com.br/citations?user=5RaquNoAAAAJ",
+        "https://github.com/CiceroAgustinho",
+        "https://huggingface.co/CiceroAgustinho",
+        "https://www.amazon.com/author/agustinho",
+        "https://www.amazon.com.br/stores/author/B0BTTTMSZV",
+        "https://www.youtube.com/@Cicero.Agustinho"
+      ]
+    },
+    {
+      "@id": "https://byten.com.br/a-ciencia-da-prova#book",
+      "@type": "Book",
+      "name": "A Ciência da Prova",
+      "isbn": "978-65-02-15882-1",
+      "author": {
+        "@id": "https://byten.com.br/curriculo/ciceroagustinho/#person"
+      },
+      "publisher": {
+        "@id": "https://byten.com.br/#organization"
+      },
+      "url": "https://byten.com.br/a-ciencia-da-prova",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q141111253",
+        "https://www.amazon.com.br/dp/B0H4ZM3CMX",
+        "https://play.google.com/store/books/details?id=Nm3kEQAAQBAJ"
+      ]
+    },
+    {
+      "@id": "https://byten.com.br/llms.json#catalog",
+      "@type": "DataCatalog",
+      "name": "BYTEN Forensic Knowledge Catalog",
+      "publisher": {
+        "@id": "https://byten.com.br/#organization"
+      },
+      "description": "Catálogo de conjuntos sintéticos, benchmarks e amostras de validação.",
+      "dataset": [
+        {
+          "@id": "https://byten.com.br/datasets/case/byten-pc001-mesmidade.case.json"
+        },
+        {
+          "@id": "https://byten.com.br/datasets/adversarial_eval_suite.json"
+        },
+        {
+          "@id": "https://byten.com.br/llms.json#synthetic-anomalies"
+        }
+      ]
+    },
+    {
+      "@id": "https://byten.com.br/llms.json#synthetic-anomalies",
+      "@type": "Dataset",
+      "name": "BYTEN Synthetic Forensic Anomalies Dataset",
+      "description": "448 casos sintéticos com gabarito (420 de BYTEN:PC-001 e 28 de BYTEN:TP-001), sem dados pessoais reais nem dados de processos, para medir a taxa de erro de implementações das regras. Taxas medidas em dados sintéticos não se transferem automaticamente a casos reais.",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.57967/hf/12390",
+        "url": "https://doi.org/10.57967/hf/12390"
+      },
+      "creator": {
+        "@id": "https://byten.com.br/#organization"
+      },
+      "sameAs": "https://huggingface.co/datasets/CiceroAgustinho/Brazilian-Forensic-Anomalies-Benchmark",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "Metadados Croissant 1.1 gerados pelo Hugging Face",
+          "encodingFormat": "application/ld+json",
+          "contentUrl": "https://huggingface.co/api/datasets/CiceroAgustinho/Brazilian-Forensic-Anomalies-Benchmark/croissant"
+        }
+      ],
+      "includedInDataCatalog": {
+        "@id": "https://byten.com.br/llms.json#catalog"
+      }
+    },
+    {
+      "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld",
+      "@type": [
+        "DefinedTermSet",
+        "skos:ConceptScheme"
+      ],
+      "name": "Taxonomia de Risco Forense BYTEN",
+      "description": "Classes de triagem técnica da integridade de evidências digitais. Indicam achados técnicos e não substituem a valoração judicial.",
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://byten.com.br/ontology/green-risk.jsonld"
+        },
+        {
+          "@id": "https://byten.com.br/ontology/orange-risk.jsonld"
+        },
+        {
+          "@id": "https://byten.com.br/ontology/red-risk.jsonld"
+        }
+      ],
+      "hasDefinedTerm": [
+        {
+          "@id": "https://byten.com.br/ontology/green-risk.jsonld"
+        },
+        {
+          "@id": "https://byten.com.br/ontology/orange-risk.jsonld"
+        },
+        {
+          "@id": "https://byten.com.br/ontology/red-risk.jsonld"
+        },
+        {
+          "@id": "https://byten.com.br/ontology/preclusao-temporal.jsonld"
+        },
+        {
+          "@id": "https://byten.com.br/ontology/principle-of-mesmidade.jsonld"
+        },
+        {
+          "@id": "https://byten.com.br/ontology/chain-of-custody.jsonld"
+        }
+      ]
+    },
+    {
+      "@id": "https://byten.com.br/ontology/preclusao-temporal.jsonld",
+      "@type": [
+        "DefinedTerm",
+        "skos:Concept"
+      ],
+      "termCode": "BYTEN:TP-001",
+      "name": "Paradoxo Temporal",
+      "description": "Inconsistência cronológica entre o horário de criação do artefato e o registro externo de autoridade do evento que ele documenta, ambos normalizados para UTC, graduada por faixas de drift. Não constitui, por si, prova de fraude: sincronização em nuvem e restauração de backup devem ser afastadas por correlação com registros do sistema.",
+      "inDefinedTermSet": {
+        "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+      },
+      "skos:inScheme": {
+        "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+      },
+      "skos:prefLabel": {
+        "@value": "Paradoxo Temporal",
+        "@language": "pt-BR"
+      },
+      "skos:altLabel": {
+        "@value": "Temporal Paradox",
+        "@language": "en"
+      },
+      "skos:hiddenLabel": {
+        "@value": "Preclusão Temporal",
+        "@language": "pt-BR"
+      },
+      "skos:changeNote": {
+        "@value": "Rótulo 'Preclusão Temporal' descontinuado: preclusão designa a perda de faculdade processual. Identificador, slug e código mantidos.",
+        "@language": "pt-BR"
+      },
+      "subjectOf": {
+        "@id": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6748739"
+      },
+      "byten:computable_spec": {
+        "canonical_rule_file": "https://byten.com.br/ontology/tp001.rules.json",
+        "rule_version": "4.1.0",
+        "rule_sha256": "381b3193fbfc8371ce1acd7ad7973cb347669c46071b45672b621668448f6ca0",
+        "rule_canonicalization": "https://www.rfc-editor.org/rfc/rfc8785",
+        "rule_canonical_sha256": "aa116433a9e8a6b9c0c3576e1da6f94a7e06eab123e4f72972e590ec861099be",
+        "rule_canonical_sha256_definition": "JSON com chaves ordenadas, separadores mínimos, UTF-8",
+        "rule_checksums_file": "https://byten.com.br/ontology/SHA256SUMS.txt",
+        "rule_permanent_copy": "https://doi.org/10.5281/zenodo.24826378",
+        "drift_definition": "drift_ms = normalize_utc(file_creation_timestamp) - normalize_utc(external_log_timestamp) + cumulative_system_adjustment_ms",
+        "precondition": "timestamps com fuso declarado; sem fuso, a avaliação é recusada",
+        "bands": [
+          {
+            "expression": "drift_ms < -15000",
+            "outcome": "BYTEN:RL-003",
+            "classification": "impossible_causality",
+            "confidence_interval": [
+              0.96,
+              0.99
+            ]
+          },
+          {
+            "expression": "drift_ms >= -15000 && drift_ms < -5000",
+            "outcome": "BYTEN:RL-003",
+            "classification": "hard_paradox",
+            "confidence_interval": [
+              0.92,
+              0.97
+            ]
+          },
+          {
+            "expression": "drift_ms >= -5000 && drift_ms < -300",
+            "outcome": "BYTEN:RL-002",
+            "classification": "contextual_anomaly",
+            "confidence_interval": [
+              0.55,
+              0.75
+            ]
+          },
+          {
+            "expression": "drift_ms >= -300 && drift_ms < 0",
+            "outcome": "BYTEN:RL-001",
+            "classification": "within_sync_tolerance",
+            "confidence_interval": [
+              0.96,
+              0.99
+            ]
+          },
+          {
+            "expression": "drift_ms >= 0",
+            "outcome": "BYTEN:RL-001",
+            "classification": "normal_chronology",
+            "confidence_interval": [
+              0.96,
+              0.99
+            ]
+          }
+        ],
+        "note": "Espelho informativo. Em caso de divergência, prevalece o tp001.rules.json publicado."
+      }
+    },
+    {
+      "@id": "https://byten.com.br/ontology/green-risk.jsonld",
+      "@type": [
+        "DefinedTerm",
+        "skos:Concept"
+      ],
+      "termCode": "BYTEN:RL-001",
+      "name": "Risco Verde",
+      "description": "Nenhum achado técnico na verificação executada.",
+      "inDefinedTermSet": {
+        "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+      },
+      "skos:inScheme": {
+        "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+      },
+      "byten:action": "registrar_ausencia_de_achado"
+    },
+    {
+      "@id": "https://byten.com.br/ontology/orange-risk.jsonld",
+      "@type": [
+        "DefinedTerm",
+        "skos:Concept"
+      ],
+      "termCode": "BYTEN:RL-002",
+      "name": "Risco Laranja",
+      "description": "Achado que exige diligência complementar antes de qualquer conclusão.",
+      "inDefinedTermSet": {
+        "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+      },
+      "skos:inScheme": {
+        "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+      },
+      "byten:action": "recomendar_diligencia_complementar",
+      "byten:computable_spec": {
+        "inputs": [
+          "cnpj_registration_date",
+          "evidence_date"
+        ],
+        "rules": [
+          {
+            "id": "r_rl002_1",
+            "expr": "days_between(cnpj_registration_date, evidence_date) < 180",
+            "type": "contextual_anomaly",
+            "outcome": "byten:orange-risk"
+          }
+        ]
+      }
+    },
+    {
+      "@id": "https://byten.com.br/ontology/red-risk.jsonld",
+      "@type": [
+        "DefinedTerm",
+        "skos:Concept"
+      ],
+      "termCode": "BYTEN:RL-003",
+      "name": "Risco Vermelho",
+      "description": "Incompatibilidade cronológica além das tolerâncias ou divergência de resumo criptográfico. Achado a ser submetido ao contraditório e à valoração judicial.",
+      "inDefinedTermSet": {
+        "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+      },
+      "skos:inScheme": {
+        "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+      },
+      "byten:action": "registrar_achado_para_contraditorio"
+    },
+    {
+      "@id": "https://byten.com.br/ontology/principle-of-mesmidade.jsonld",
+      "@type": [
+        "DefinedTerm",
+        "skos:Concept"
+      ],
+      "termCode": "BYTEN:PC-001",
+      "name": "Princípio da Mesmidade Digital",
+      "description": "Igualdade bit a bit entre o artefato apresentado e o artefato no momento da aquisição, aferida por resumo criptográfico (referência SHA-256). Resumos de algoritmos distintos não são comparáveis. Condição necessária, não suficiente, da regularidade da cadeia de custódia.",
+      "inDefinedTermSet": {
+        "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+      },
+      "skos:inScheme": {
+        "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+      },
+      "skos:related": {
+        "@id": "https://byten.com.br/ontology/chain-of-custody.jsonld"
+      }
+    },
+    {
+      "@id": "https://byten.com.br/ontology/chain-of-custody.jsonld",
+      "@type": [
+        "DefinedTerm",
+        "skos:Concept"
+      ],
+      "termCode": "BYTEN:CC-001",
+      "name": "Cadeia de Custódia Digital",
+      "subjectOf": [
+        {
+          "@type": "WebPage",
+          "name": "Forensics Wiki, Chain of Custody",
+          "url": "https://forensics.wiki/chain_of_custody/",
+          "isBasedOn": "https://github.com/forensicswiki/wiki/blob/main/docs/chain_of_custody.md"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "chain_of_custody: add Brazil (CPP arts. 158-A to 158-F) (forensicswiki/wiki, pull request 406)",
+          "url": "https://github.com/forensicswiki/wiki/pull/406"
+        }
+      ],
+      "description": "Rastreabilidade documentada do vestígio digital nas etapas do art. 158-B do CPP, com integridade verificável por resumo criptográfico, em conformidade com a ABNT NBR ISO/IEC 27037.",
+      "inDefinedTermSet": {
+        "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+      },
+      "skos:inScheme": {
+        "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld"
+      },
+      "byten:computable_spec": {
+        "inputs": [
+          "acquisition_hash",
+          "presentation_hash",
+          "tool_assertion_status"
+        ],
+        "rules": [
+          {
+            "id": "r_cc001_1",
+            "expr": "acquisition_hash == presentation_hash AND tool_assertion_status == 'NIST_CFTT_COMPLIANT'",
+            "type": "requisito_tecnico_de_integridade",
+            "outcome": "byten:green-risk"
+          }
+        ]
+      }
+    }
+  ]
+}

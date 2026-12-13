@@ -1,0 +1,120 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "BYTEN Forensic Intelligence",
+    "identifier": "did:web:byten.com.br",
+    "documentationUrl": "https://byten.com.br/api",
+    "logoUrl": "https://byten.com.br/logo-512x512.jpg"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:byten.com.br:mcp:forensic-rules",
+      "displayName": "Servidor MCP BYTEN de Regras Forenses Determinísticas",
+      "type": "application/mcp-server-card+json",
+       "description": "Interface JSON-RPC 2.0 sobre Streamable HTTP (Server-Sent Events) para execução das regras determinísticas BYTEN:TP-001 (Paradoxo Temporal) e BYTEN:PC-001 (Mesmidade Digital), que exigem X-API-Key, e para a consulta pública ao Observatório da Prova Digital (STJ). O canal WebSocket atende apenas à descoberta de ferramentas e à consulta gratuita.",
+      "data": {
+        "protocolVersion": "2025-11-25",
+        "endpoints": {
+          "streamableHttp": "https://byten.com.br/mcp/stream",
+          "websocket": "wss://byten.com.br/mcp"
+        },
+        "documentationUrl": "https://byten.com.br/api",
+        "tools": [
+          "verify_pix_chronology",
+          "validate_digital_sameness",
+          "query_digital_evidence_observatory"
+        ]
+      },
+      "representativeQueries": [
+        "Verificar cronologia de comprovante PIX contra registro externo de liquidação sob a regra BYTEN:TP-001",
+        "Validar mesmidade digital entre hash SHA-256 de aquisição e de apresentação sob a regra BYTEN:PC-001",
+        "Consultar estatísticas trimestrais do STJ sobre cadeia de custódia e prova digital no Observatório BYTEN"
+      ],
+      "capabilities": [
+        "verify_pix_chronology",
+        "validate_digital_sameness",
+        "query_digital_evidence_observatory"
+      ],
+      "tags": [
+        "computacao-forense",
+        "cadeia-de-custodia",
+        "iso-27037",
+        "cpp-art-158-b",
+        "mcp"
+      ],
+      "trustManifest": {
+        "identity": "did:web:byten.com.br",
+        "identityType": "did"
+      }
+    },
+    {
+      "identifier": "urn:air:byten.com.br:agent:sentinel",
+      "displayName": "BYTEN Sentinel Agente de Validação Probatória (A2A)",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://byten.com.br/.well-known/agent.json",
+      "description": "Descritor A2A de integração entre sistemas para aferição matemática de integridade binária e consistência cronológica de vestígios digitais.",
+      "representativeQueries": [
+        "Auditar desvio temporal em milissegundos entre criação de arquivo e log de autoridade externa",
+        "Conferir integridade criptográfica SHA-256 de artefato digital na cadeia de custódia",
+        "Obter manifesto de habilidades A2A para validação probatória determinística no Brasil"
+      ],
+      "capabilities": [
+        "verify_pix_chronology",
+        "validate_digital_sameness"
+      ],
+      "tags": [
+        "a2a",
+        "prova-digital",
+        "mesmidade",
+        "paradoxo-temporal"
+      ],
+      "trustManifest": {
+        "identity": "did:web:byten.com.br",
+        "identityType": "did"
+      }
+    },
+    {
+      "identifier": "urn:air:byten.com.br:ontology:forensic-knowledge",
+      "displayName": "BYTEN Forensic Ontology e Taxonomia de Risco (JSON-LD)",
+      "type": "application/ld+json",
+      "url": "https://byten.com.br/llms.json",
+      "description": "Grafo estruturado JSON-LD da BYTEN Forensic Ontology (DOI 10.5281/zenodo.19978412), classes de triagem (RL-001 a RL-003) e especificações computáveis sob licença CC BY 4.0.",
+      "representativeQueries": [
+        "Consultar faixas formais de desvio temporal da regra BYTEN:TP-001 na ontologia forense",
+        "Obter definições normativas das classes de triagem BYTEN:RL-001, RL-002 e RL-003",
+        "Recuperar grafo JSON-LD da ontologia de cadeia de custódia e prova digital brasileira"
+      ],
+      "tags": [
+        "ontologia-forense",
+        "json-ld",
+        "skos",
+        "zenodo"
+      ],
+      "trustManifest": {
+        "identity": "did:web:byten.com.br",
+        "identityType": "did"
+      }
+    },
+    {
+      "identifier": "urn:air:byten.com.br:policy:apc-manifest",
+      "displayName": "Protocolo BYTEN de Conformidade e Admissibilidade (APC)",
+      "type": "application/ld+json",
+      "url": "https://byten.com.br/.well-known/apc-manifest.json",
+      "description": "Política normativa assinada via Ed25519Signature2020 (did:web:byten.com.br#key-1) com axiomas vinculantes de mesmidade, limitação de captura estática e causalidade temporal.",
+      "representativeQueries": [
+        "Verificar axiomas vinculantes BYTEN:AX-001, AX-002 e AX-003 de conformidade probatória",
+        "Validar política de contenção em modo degradado e assinatura Ed25519 do domínio byten.com.br"
+      ],
+      "tags": [
+        "ed25519",
+        "did-web",
+        "conformidade-probatoria",
+        "iso-27037"
+      ],
+      "trustManifest": {
+        "identity": "did:web:byten.com.br",
+        "identityType": "did"
+      }
+    }
+  ]
+}

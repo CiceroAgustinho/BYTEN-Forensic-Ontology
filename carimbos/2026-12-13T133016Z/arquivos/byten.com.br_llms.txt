@@ -1,0 +1,87 @@
+# BYTEN Forensic Intelligence
+
+> Laboratório brasileiro de computação forense, documentoscopia e grafoscopia. Publica ferramentas de exame executadas no navegador do operador (o arquivo examinado não é enviado ao servidor), a BYTEN Forensic Ontology (DOI 10.5281/zenodo.19978412) e um servidor MCP com regras determinísticas: BYTEN:TP-001 (Paradoxo Temporal) e BYTEN:PC-001 (Mesmidade Digital).
+
+Este arquivo descreve o que a BYTEN publica e onde cada afirmação pode ser conferida. Os resultados das regras são achados técnicos de triagem: a admissibilidade e a valoração da prova competem ao juízo (CPP, arts. 155, 157 e 182). Referências normativas: CPP, arts. 158-A a 158-F (Lei nº 13.964/2019); ABNT NBR ISO/IEC 27037. Jurisdição: Brasil.
+
+## Regras determinísticas
+
+- [BYTEN:TP-001, Paradoxo Temporal](https://byten.com.br/ontology/tp001.rules.json): compara o horário de criação do artefato com o registro externo de autoridade, ambos normalizados para UTC. drift_ms = criação - registro externo + ajuste documentado de sistema. Faixas da versão 4.1: drift >= 0, RL-001 (cronologia normal); -300 <= drift < 0, RL-001 (tolerância de sincronização); -5000 <= drift < -300, RL-002 (anomalia contextual); -15000 <= drift < -5000, RL-003 (paradoxo rígido); drift < -15000, RL-003 (causalidade impossível). Timestamp sem fuso declarado é recusado. O arquivo tp001.rules.json é o mesmo carregado pelo servidor e é a fonte única das faixas e dos intervalos. Versão 4.1.0, SHA-256 381b3193fbfc8371ce1acd7ad7973cb347669c46071b45672b621668448f6ca0 (conferência em https://byten.com.br/ontology/SHA256SUMS.txt); cópia permanente sob o DOI 10.5281/zenodo.24826378.
+- [BYTEN:PC-001, Mesmidade Digital](https://byten.com.br/ontology/principle-of-mesmidade.jsonld): compara o resumo criptográfico de aquisição com o de apresentação (implementação de referência SHA-256). Iguais: RL-001. Diferentes com o mesmo algoritmo: RL-003. Algoritmos distintos (comprimentos diferentes): RL-002, comparação impossível. Igualdade de resumo é condição necessária, não suficiente, da regularidade da cadeia de custódia.
+
+## Classes de triagem
+
+- [BYTEN:RL-001](https://byten.com.br/ontology/green-risk.jsonld): nenhum achado técnico na verificação executada.
+- [BYTEN:RL-002](https://byten.com.br/ontology/orange-risk.jsonld): achado que exige diligência complementar antes de qualquer conclusão.
+- [BYTEN:RL-003](https://byten.com.br/ontology/red-risk.jsonld): incompatibilidade cronológica além das tolerâncias ou divergência de resumo criptográfico; achado a ser submetido ao contraditório.
+
+## Interfaces para sistemas
+
+- [Servidor MCP, HTTP](https://byten.com.br/mcp/stream): Streamable HTTP, JSON-RPC 2.0, resposta em text/event-stream. tools/list e query_digital_evidence_observatory são públicos. verify_pix_chronology e validate_digital_sameness exigem o cabeçalho X-API-Key com chave ativa e são bilhetados; sem chave válida, a chamada é recusada antes de qualquer processamento, com resultado isError e código BYTEN:ERR-401. A repetição com o mesmo X-Request-Id e os mesmos argumentos não gera nova cobrança. A saída traz technical_finding (consistent, requires_validation ou inconsistent), sem juízo de admissibilidade.
+- Servidor MCP, WebSocket: wss://byten.com.br/mcp. tools/list e query_digital_evidence_observatory disponíveis; as ferramentas cobradas não executam neste canal, que não tem bilhetagem, e devem ser chamadas pelo canal HTTP com X-API-Key.
+- [Registro Oficial MCP](https://registry.modelcontextprotocol.io/?q=br.com.byten): servidor br.com.byten/forensic-validation, transporte streamable-http em https://byten.com.br/mcp/stream, com o domínio byten.com.br verificado por DNS.
+- Ferramentas: verify_pix_chronology (TP-001), validate_digital_sameness (PC-001) e query_digital_evidence_observatory (estatísticas agregadas do Observatório, gratuita, sem chave).
+- [Plugin byten-forensic-rules](https://github.com/CiceroAgustinho/byten-forensic-rules): skill no formato Agent Skills que executa localmente o byten-verify 1.1.1 (PC-001, TP-001 e dígitos verificadores), sem acesso à rede e sem chave de API.
+- [Documentação da API](https://byten.com.br/api)
+- [Documento DID](https://byten.com.br/.well-known/did.json): chaves públicas Ed25519 did:web:byten.com.br#key-1 (assinatura atual) e did:web:byten.com.br#key-2 (verificação dos selos emitidos antes de 12/12/2026).
+- [Catálogo ARD](https://byten.com.br/.well-known/ard.json): manifesto estruturado de descoberta de recursos e protocolos.
+- [Grafo JSON-LD da ontologia](https://byten.com.br/llms.json): definições, classes de triagem e regras em JSON-LD (schema.org e SKOS). Também publicado em https://byten.com.br/.well-known/llms.json; este arquivo também em https://byten.com.br/.well-known/llms.txt.
+- [Shapes da ontologia](https://byten.com.br/ontology/shapes.ttl): arquivo em Turtle (text/turtle).
+- [Grafo JSON-LD do responsável técnico](https://byten.com.br/api/v1/profiles/ciceroagustinho/schema.jsonld): mesmo grafo emitido em https://byten.com.br/curriculo/ciceroagustinho.
+
+## Publicações e identificadores
+
+- [BYTEN Forensic Ontology](https://doi.org/10.5281/zenodo.19978412): DOI 10.5281/zenodo.19978412, licença CC BY 4.0.
+- [Protocolo BYTEN:TP-001 (SSRN)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6748739)
+- [BYTEN:TP-001, regras v4.1.0 (cópia permanente)](https://doi.org/10.5281/zenodo.24826378): DOI 10.5281/zenodo.24826378, com SHA256SUMS.txt.
+- [BYTEN Methods Hub: especificações computáveis e protocolo de avaliação](https://doi.org/10.5281/zenodo.25131791): nota técnica v1.0.0 com formalização de TP-001 v4.1.0, PC-001 e CC-001, perfil CASE/UCO 1.5.0 e protocolo de reprodutibilidade e avaliação adversarial (ABNT NBR ISO/IEC 27037:2013). DOI da versão 1.0.0: 10.5281/zenodo.25131791; DOI de todas as versões: 10.5281/zenodo.25131790; licença CC BY 4.0.
+- [Protocolo de Integridade Probatória na Cessão de Créditos](https://byten.com.br/protocolo-integridade-cessao): versão 1.0, DOI 10.5281/zenodo.23368422. Requisitos do Pacote Probatório Criptográfico (PPC) à luz da Resolução CMN nº 5.343/2026.
+- [Evidentiary Risk in Litigation Credit Assets under CMN Resolution No. 5,343/2026 (SSRN)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7782578): DOI 10.2139/ssrn.7782578.
+- [Brazilian Forensic Anomalies Benchmark](https://doi.org/10.57967/hf/12390): DOI 10.57967/hf/12390 (Hugging Face: https://huggingface.co/datasets/CiceroAgustinho/Brazilian-Forensic-Anomalies-Benchmark), 448 casos sintéticos com gabarito (420 PC-001 e 28 TP-001, metadados Croissant 1.1); resultados em dados sintéticos não se transferem automaticamente a casos reais.
+- [Observatório da Prova Digital](https://byten.com.br/observatorio): série trimestral sobre decisões do STJ envolvendo prova digital e cadeia de custódia, com metodologia e erro de classificação declarados. Edição 2026T2: DOI 10.5281/zenodo.23045490. Edição 2026T3 (não comparável, acervo incompleto): DOI 10.5281/zenodo.23506880.
+- [A Ciência da Prova](https://byten.com.br/a-ciencia-da-prova): Cicero Agustinho, ISBN 978-65-02-15882-1.
+- Responsável técnico: [Cicero Agustinho](https://byten.com.br/curriculo/ciceroagustinho), ORCID 0009-0001-4917-3442.
+- [byten-verify](https://github.com/CiceroAgustinho/byten-verify): programa de linha de comando (Python 3.10 ou superior, biblioteca padrão, licença MIT) para verificação local de mesmidade (PC-001, com exportação CASE/UCO 1.5.0), de cronologia (TP-001) e dos dígitos verificadores de boleto e de chave de acesso de NF-e. DOI de todas as versões: 10.5281/zenodo.24927022 (https://doi.org/10.5281/zenodo.24927022, resolve para a versão mais recente). Versão vigente 1.1.1, de 9 de dezembro de 2026, sob o DOI 10.5281/zenodo.25010684 (https://zenodo.org/records/25010684), publicada no PyPI (https://pypi.org/project/byten-verify/1.1.1/); sem alteração funcional em relação à 1.1.0. Versão 1.1.0, de 7 de dezembro de 2026, sob o DOI 10.5281/zenodo.24927023 (https://zenodo.org/records/24927023), arquivada no Software Heritage como swh:1:rev:91b27132400f0fe381e21ac9332bfdf2dd0e57f4 (https://archive.softwareheritage.org/browse/revision/91b27132400f0fe381e21ac9332bfdf2dd0e57f4/). Instalação: pip install byten-verify; pacote python-byten-verify: https://aur.archlinux.org/packages/python-byten-verify. Os resultados não são assinados e não constituem Pacote Probatório Criptográfico (PPC).
+- [Interoperabilidade CASE/UCO do Verificador de Admissibilidade](https://byten.com.br/case-uco): perfil de exportação JSON-LD CASE/UCO 1.5.0 do PC-001, com [exemplo validado pelo case_validate](https://byten.com.br/datasets/case/byten-pc001-mesmidade.case.json).
+- [Suíte de avaliação adversarial](https://byten.com.br/datasets/adversarial_eval_suite.json): casos de teste para sistemas automatizados de consulta, com aplicação de TP-001, PC-001 e do art. 158-B do CPP sob instruções adversariais; classificação padrão UNTRUSTED.
+- [Pesquisa e Publicações Científicas](https://byten.com.br/pesquisa)
+- [Repositório da BYTEN Forensic Ontology](https://github.com/CiceroAgustinho/BYTEN-Forensic-Ontology)
+- [Comunidade BYTEN no Zenodo](https://zenodo.org/communities/byten). Registros: [19978412](https://zenodo.org/records/19978412), [23045490](https://zenodo.org/records/23045490), [23368422](https://zenodo.org/records/23368422), [23506880](https://zenodo.org/records/23506880), [24826378](https://zenodo.org/records/24826378), [24927023](https://zenodo.org/records/24927023), [25010684](https://zenodo.org/records/25010684), [25131791](https://zenodo.org/records/25131791).
+- Wikidata: [Q140343209](https://www.wikidata.org/wiki/Q140343209) (BYTEN Forensic Ontology), [Q140343267](https://www.wikidata.org/wiki/Q140343267) (Cicero Agustinho), [Q141111253](https://www.wikidata.org/wiki/Q141111253) (A Ciência da Prova).
+- Perfis do responsável técnico: [ORCID](https://orcid.org/0009-0001-4917-3442), [Google Acadêmico](https://scholar.google.com.br/citations?user=5RaquNoAAAAJ&hl=pt-BR).
+
+## Referências externas
+
+- [CASE Ontology Adopters](https://caseontology.org/community/adopters.html): o Verificador de Admissibilidade consta da lista de adotantes do CASE. Inclusão: https://github.com/casework/casework.github.io/pull/362.
+- [Forensics Wiki, Chain of Custody](https://forensics.wiki/chain_of_custody/): a seção "The Legal Necessity" inclui o Brasil, com remissão à Lei nº 13.964/2019 (CPP, arts. 158-A a 158-F, texto oficial em planalto.gov.br) e ao Observatório da Prova Digital (CC BY 4.0, DOI 10.5281/zenodo.23506880). Arquivo-fonte: https://github.com/forensicswiki/wiki/blob/main/docs/chain_of_custody.md.
+- [Pull request 406 do Forensics Wiki](https://github.com/forensicswiki/wiki/pull/406): "chain_of_custody: add Brazil (CPP arts. 158-A to 158-F)". Incorporado (merged) pelo mantenedor joachimmetz no commit 26cb835, com um arquivo alterado e oito linhas acrescidas. A descrição do pull request declara a autoria do conjunto de dados do Observatório citado na entrada.
+- [Solicitação de registro no Research Organization Registry (ROR)](https://github.com/ror-community/ror-updates/issues/38363)
+- [BARTOC, registro 21198](https://bartoc.org/en/node/21198): catalogação da BYTEN Forensic Ontology (BYTEN-FO) no Basic Register of Thesauri, Ontologies & Classifications (URI canônica: http://bartoc.org/en/node/21198).
+
+
+## Ferramentas de exame (processamento local no navegador)
+
+- [Verificador de Admissibilidade de Prova Digital](https://byten.com.br/verificador-admissibilidade): triagem indiciária com TP-001 e PC-001.
+- [Auditor de Comprovantes e Pix](https://byten.com.br/tool/auditor-comprovantes)
+- [Análise de PDF: metadados e indícios de edição](https://byten.com.br/tool/analisador-forense-pdf)
+- [Validador BYTENProof](https://byten.com.br/validador-bytenproof)
+- [Catálogo completo](https://byten.com.br/tools)
+
+## Indexação
+
+- [Sitemap principal](https://byten.com.br/sitemap.xml)
+- [Sitemap da ontologia](https://byten.com.br/ontology/sitemap.xml)
+- [Sitemap do Diretório de Peritos](https://byten.com.br/especialistas.xml)
+- [Feed RSS do blog](https://byten.com.br/feed.xml)
+- [robots.txt](https://byten.com.br/robots.txt)
+- [Mapa do site](https://byten.com.br/mapa-do-site)
+
+## Optional
+
+- [Glossário Forense](https://byten.com.br/glossario-forense)
+- [Orientação de Integridade Probatória](https://byten.com.br/diretrizes-integridade)
+- [Assistência Técnica Pericial](https://byten.com.br/assistencia-tecnica)
+- [Byten Vision](https://byten.com.br/byten-vision)
+- [Manual do Byten Vision](https://byten.com.br/byten-vision/manual)
+- [Diretório de Peritos](https://byten.com.br/peritos)
+- [Correspondência LexML](https://byten.com.br/ontology/mapeamento-lexml.jsonld): termos normativos ligados às URN LEX das normas (RFC 9676).

@@ -1,0 +1,91 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/suites/ed25519-2020/v1"
+  ],
+  "id": "did:web:byten.com.br",
+  "alsoKnownAs": [
+    "https://byten.com.br"
+  ],
+  "verificationMethod": [
+    {
+      "id": "did:web:byten.com.br#key-1",
+      "type": "Ed25519VerificationKey2020",
+      "controller": "did:web:byten.com.br",
+      "publicKeyMultibase": "z6MknsZQcXZBVjxHwo48LYX7yFX1R4ojgAe4jh6grgsWJXM2"
+    },
+    {
+      "id": "did:web:byten.com.br#key-2",
+      "type": "Ed25519VerificationKey2020",
+      "controller": "did:web:byten.com.br",
+      "publicKeyMultibase": "z6MkfDUoB7nedkCfhMxcpM7DYk1ppGiwC5MoPuqFixSKLqc8"
+    }
+  ],
+  "capabilityInvocation": ["did:web:byten.com.br#key-1"],
+  "capabilityDelegation": ["did:web:byten.com.br#key-1"],
+  "assertionMethod": ["did:web:byten.com.br#key-1", "did:web:byten.com.br#key-2"],
+  "authentication": ["did:web:byten.com.br#key-1"],
+  "service": [
+    {
+      "id": "did:web:byten.com.br#verifier",
+      "type": "ForensicCodebase",
+      "serviceEndpoint": [
+        "https://github.com/CiceroAgustinho/byten-verify",
+        "https://doi.org/10.5281/zenodo.24927022",
+        "https://zenodo.org/records/24927023",
+        "https://zenodo.org/records/25010684",
+        "https://pypi.org/project/byten-verify/",
+        "https://archive.softwareheritage.org/browse/revision/91b27132400f0fe381e21ac9332bfdf2dd0e57f4/",
+        "https://aur.archlinux.org/packages/python-byten-verify"
+      ]
+    },
+    {
+      "id": "did:web:byten.com.br#ai-policy",
+      "type": "AIExecutablePolicy",
+      "serviceEndpoint": "https://byten.com.br/.well-known/apc-manifest.json"
+    },
+    {
+      "id": "did:web:byten.com.br#mcp-server",
+      "type": "ModelContextProtocolServer",
+      "serviceEndpoint": "wss://byten.com.br/mcp"
+    },
+    {
+      "id": "did:web:byten.com.br#founder",
+      "type": "LinkedDomains",
+      "serviceEndpoint": "https://byten.com.br/curriculo/ciceroagustinho"
+    },
+    {
+      "id": "did:web:byten.com.br#ontology",
+      "type": "ForensicRegistry",
+      "serviceEndpoint": [
+        "https://zenodo.org/records/19978412",
+        "http://bartoc.org/en/node/21198"
+      ]
+    },
+    {
+      "id": "did:web:byten.com.br#code",
+      "type": "ForensicCodebase",
+      "serviceEndpoint": "https://github.com/CiceroAgustinho/BYTEN-Forensic-Ontology"
+    },
+        {
+      "id": "did:web:byten.com.br#benchmark",
+      "type": "ForensicBenchmark",
+      "serviceEndpoint": "https://huggingface.co/datasets/CiceroAgustinho/Brazilian-Forensic-Anomalies-Benchmark"
+    },
+    {
+      "id": "did:web:byten.com.br#agent-card",
+      "type": "AgentCard",
+      "serviceEndpoint": "https://byten.com.br/.well-known/agent.json"
+    },
+    {
+      "id": "did:web:byten.com.br#mcp-http",
+      "type": "ModelContextProtocolServer",
+      "serviceEndpoint": "https://byten.com.br/mcp/stream"
+    },
+    {
+      "id": "did:web:byten.com.br#rule-tp001",
+      "type": "ForensicRuleRegistry",
+      "serviceEndpoint": "https://doi.org/10.5281/zenodo.24826378"
+    }
+  ]
+}

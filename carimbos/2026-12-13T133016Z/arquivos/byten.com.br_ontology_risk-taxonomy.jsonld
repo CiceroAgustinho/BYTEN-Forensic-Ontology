@@ -1,0 +1,78 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "byten": "https://byten.com.br/ontology/",
+      "skos": "http://www.w3.org/2004/02/skos/core#",
+      "prov": "http://www.w3.org/ns/prov#",
+      "owl": "http://www.w3.org/2002/07/owl#"
+    }
+  ],
+  "@id": "https://byten.com.br/ontology/risk-taxonomy.jsonld",
+  "@type": [
+    "DefinedTermSet",
+    "skos:ConceptScheme"
+  ],
+  "name": "Taxonomia de Risco Forense BYTEN",
+  "description": [
+    {
+      "@value": "Sistema canônico de classificação da integridade de evidências digitais no contexto judicial brasileiro.",
+      "@language": "pt-BR"
+    },
+    {
+      "@value": "Canonical system for classifying digital evidence integrity in the Brazilian judicial context.",
+      "@language": "en"
+    }
+  ],
+  "skos:hasTopConcept": [
+    {
+      "@id": "https://byten.com.br/ontology/green-risk.jsonld"
+    },
+    {
+      "@id": "https://byten.com.br/ontology/orange-risk.jsonld"
+    },
+    {
+      "@id": "https://byten.com.br/ontology/red-risk.jsonld"
+    },
+    {
+      "@id": "https://byten.com.br/ontology/preclusao-temporal.jsonld"
+    },
+    {
+      "@id": "https://byten.com.br/ontology/principle-of-mesmidade.jsonld"
+    },
+    {
+      "@id": "https://byten.com.br/ontology/chain-of-custody.jsonld"
+    }
+  ],
+  "hasDefinedTerm": [
+    {
+      "@id": "https://byten.com.br/ontology/green-risk.jsonld"
+    },
+    {
+      "@id": "https://byten.com.br/ontology/orange-risk.jsonld"
+    },
+    {
+      "@id": "https://byten.com.br/ontology/red-risk.jsonld"
+    },
+    {
+      "@id": "https://byten.com.br/ontology/preclusao-temporal.jsonld"
+    },
+    {
+      "@id": "https://byten.com.br/ontology/principle-of-mesmidade.jsonld"
+    },
+    {
+      "@id": "https://byten.com.br/ontology/chain-of-custody.jsonld"
+    }
+  ],
+  "publisher": {
+    "@id": "https://byten.com.br/#organization"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "owl:sameAs": {
+    "@id": "https://byten.com.br/ontology/risk-taxonomy"
+  },
+  "inLanguage": "pt-BR",
+  "prov:wasAttributedTo": {
+    "@id": "https://byten.com.br/#organization"
+  }
+}

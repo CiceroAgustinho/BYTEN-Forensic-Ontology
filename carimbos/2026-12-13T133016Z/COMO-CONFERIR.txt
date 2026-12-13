@@ -1,0 +1,17 @@
+Conferência independente desta pasta (requer OpenSSL):
+
+1. Integridade dos arquivos:
+   cd arquivos && sha256sum -c ../SHA256SUMS.txt
+
+2. Carimbo Sigstore sobre SHA256SUMS.txt:
+   openssl ts -verify -data SHA256SUMS.txt -in SHA256SUMS.sigstore.tsr -CAfile sigstore-raiz.pem -untrusted sigstore-intermediarios.pem
+
+3. Carimbo DigiCert sobre SHA256SUMS.txt:
+   openssl ts -verify -data SHA256SUMS.txt -in SHA256SUMS.digicert.tsr -CAfile /etc/ssl/certs/ca-certificates.crt -untrusted digicert-certificados.pem
+
+4. Atestação de proveniência de cada arquivo (GitHub CLI):
+   gh attestation verify arquivos/NOME_DO_ARQUIVO -R CiceroAgustinho/BYTEN-Forensic-Ontology
+
+A data e a hora de cada carimbo estão em SHA256SUMS.sigstore.txt e
+SHA256SUMS.digicert.txt (campo Time stamp). ORIGEM.txt relaciona cada
+arquivo ao endereço de onde foi obtido.

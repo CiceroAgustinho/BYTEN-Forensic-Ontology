@@ -1,0 +1,108 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix byten: <https://byten.com.br/ontology/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+byten:
+    sh:declare [
+        sh:prefix "byten" ;
+        sh:namespace "https://byten.com.br/ontology/"^^xsd:anyURI ;
+    ] , [
+        sh:prefix "xsd" ;
+        sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+    ] .
+
+byten:DigitalEvidenceShape
+    a sh:NodeShape ;
+    sh:targetClass byten:DigitalEvidence ;
+    
+    sh:property [
+        sh:path byten:acquisition_hash ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "[NULIDADE] Evidencia rejeitada. Falta de hash de aquisicao viola o BYTEN:PC-001 e Art 158-B do CPP." ;
+        sh:severity sh:Violation ;
+    ] ;
+
+    sh:property [
+        sh:path byten:normalized_utc_timestamp ;
+        sh:minCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:message "[TP-001] Possivel Paradoxo Temporal. O timestamp da evidencia deve estar normalizado em UTC." ;
+        sh:severity sh:Violation ;
+    ] ;
+
+    sh:property [
+        sh:path byten:evidence_type ;
+        sh:in ( "binary" "database" "filesystem" "network_log" "payload" ) ;
+        sh:message "[BYTEN:AX-002] Capturas de tela (screenshots) isoladas nao possuem materialidade pericial estrutural." ;
+        sh:severity sh:Warning ;
+    ] .
+
+byten:TemporalCausalityShape
+    a sh:NodeShape ;
+    sh:targetClass byten:DigitalEvidence ;
+    
+    sh:property [
+        sh:path byten:external_log_timestamp ;
+        sh:minCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:message "[TP-001] Falta timestamp externo verificavel (SPI/BACEN, Blockchain) para analise de causalidade." ;
+        sh:severity sh:Violation ;
+    ] ;
+    
+    sh:sparql [
+        sh:message "[RL-003] Impossibilidade cronologica detectada (Paradoxo Temporal). A evidencia antecede o log externo em mais de 5000ms." ;
+        sh:severity sh:Violation ;
+        sh:prefixes byten: ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this byten:normalized_utc_timestamp ?t1 ;
+                      byten:external_log_timestamp ?t2 .
+                FILTER (TZ(?t1) != "" && TZ(?t2) != "")
+                BIND (TZ(?t1) AS ?tz1)
+                BIND (IF(?tz1 = "Z", 0,
+                         IF(SUBSTR(?tz1, 1, 1) = "-", -1, 1) *
+                         (xsd:integer(SUBSTR(?tz1, 2, 2)) * 60 + xsd:integer(SUBSTR(?tz1, 5, 2)))) AS ?off1)
+                BIND (YEAR(?t1) - IF(MONTH(?t1) <= 2, 1, 0) AS ?y1)
+                BIND (FLOOR(?y1 / 400) AS ?era1)
+                BIND (?y1 - ?era1 * 400 AS ?yoe1)
+                BIND (FLOOR((153 * (MONTH(?t1) + IF(MONTH(?t1) > 2, -3, 9)) + 2) / 5) + DAY(?t1) - 1 AS ?doy1)
+                BIND (?yoe1 * 365 + FLOOR(?yoe1 / 4) - FLOOR(?yoe1 / 100) + ?doy1 AS ?doe1)
+                BIND (?era1 * 146097 + ?doe1 - 719468 AS ?days1)
+                BIND ((?days1 * 86400 + HOURS(?t1) * 3600 + MINUTES(?t1) * 60 + SECONDS(?t1) - ?off1 * 60) * 1000 AS ?ms1)
+
+                BIND (TZ(?t2) AS ?tz2)
+                BIND (IF(?tz2 = "Z", 0,
+                         IF(SUBSTR(?tz2, 1, 1) = "-", -1, 1) *
+                         (xsd:integer(SUBSTR(?tz2, 2, 2)) * 60 + xsd:integer(SUBSTR(?tz2, 5, 2)))) AS ?off2)
+                BIND (YEAR(?t2) - IF(MONTH(?t2) <= 2, 1, 0) AS ?y2)
+                BIND (FLOOR(?y2 / 400) AS ?era2)
+                BIND (?y2 - ?era2 * 400 AS ?yoe2)
+                BIND (FLOOR((153 * (MONTH(?t2) + IF(MONTH(?t2) > 2, -3, 9)) + 2) / 5) + DAY(?t2) - 1 AS ?doy2)
+                BIND (?yoe2 * 365 + FLOOR(?yoe2 / 4) - FLOOR(?yoe2 / 100) + ?doy2 AS ?doe2)
+                BIND (?era2 * 146097 + ?doe2 - 719468 AS ?days2)
+                BIND ((?days2 * 86400 + HOURS(?t2) * 3600 + MINUTES(?t2) * 60 + SECONDS(?t2) - ?off2 * 60) * 1000 AS ?ms2)
+
+                BIND (FLOOR(?ms1 - ?ms2) AS ?drift_ms)
+                FILTER (?drift_ms < -5000)
+            }
+        """ ;
+    ] .
+
+byten:HashEqualityShape
+    a sh:NodeShape ;
+    sh:targetClass byten:DigitalEvidence ;
+    sh:sparql [
+        sh:message "[PC-001] Mesmidade Digital Violada: O hash de apresentacao difere do hash de aquisicao original." ;
+        sh:severity sh:Violation ;
+        sh:prefixes byten: ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this byten:acquisition_hash ?acq_hash ;
+                      byten:presentation_hash ?pres_hash .
+                FILTER (LCASE(STR(?acq_hash)) != LCASE(STR(?pres_hash)))
+            }
+        """ ;
+    ] .
