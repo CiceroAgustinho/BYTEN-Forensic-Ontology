@@ -41,3 +41,9 @@ All rule outputs are technical triage findings of an indicative nature. Conforma
 - Risk Taxonomy (SKOS/JSON-LD): https://byten.com.br/ontology/risk-taxonomy.jsonld
 - Ontology Sitemap: https://byten.com.br/ontology/sitemap.xml
 - Local CLI Verifier: https://github.com/CiceroAgustinho/byten-verify
+
+## Related publications and listings
+
+- [Computable Specifications for Deterministic Digital Evidence Triage under Brazilian Procedural Law](https://doi.org/10.31219/osf.io/98ca5_v1): preprint, not peer reviewed, Law Archive.
+- [BYTEN Methods Hub](https://doi.org/10.5281/zenodo.25131791): technical note, version 1.0.0, supplementary material.
+- [NIST Computer Forensics Tools & Techniques Catalog](https://toolcatalog.nist.gov/search/index.php?all_tools=all&ff_id=8): BYTEN Admissibility Verifier, version 1.1.0, Hash Analysis. Listing does not imply recommendation, endorsement or testing by NIST.
